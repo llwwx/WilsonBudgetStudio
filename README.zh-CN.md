@@ -1,7 +1,102 @@
-# WilsonBudgetStudio · 二项比例置信区间样本预算
+<div align="center">
 
-![实际浏览器界面](assets/demo.png)
+<img src="assets/banner.zh-CN.svg" alt="WilsonBudgetStudio · 寻找满足目标精度的最小样本量。" width="960">
 
-下载仓库并直接双击 `index.html`。无需服务器、网络、安装依赖、GPU 或 API 密钥。载入本地 JSON、编辑参数、点击 Analyze；实时切换分析控件，下载 JSON 报告。若工具产生可导出的文件，可通过 Download artifact 保存。
+**寻找满足目标精度的最小样本量。**
 
-输入字段、算法及适用边界见 [英文文档](README.md)；examples 中为人工构造的可复现示例。开发与测试：Node.js 22+，运行 `npm test` 和 `npm run build`。0BSD 许可证。
+<img src="assets/badges.zh-CN.svg" alt="Node.js 22+ · 0BSD">
+
+[English](README.md) · **简体中文** · [下载 ZIP](https://github.com/llwwx/WilsonBudgetStudio/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/WilsonBudgetStudio/actions/workflows/ci.yml) · [反馈问题](https://github.com/llwwx/WilsonBudgetStudio/issues)
+
+[使用场景](#使用场景) · [快速开始](#快速开始) · [计算方法](#计算方法) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
+
+</div>
+
+## 使用场景
+
+如果审查任务要求比例估计的区间半宽不超过五个百分点，预算取决于预期比例和置信水平。
+
+- 把区间总宽误当成半宽会改变预算。
+- 向下取整可能使区间仍略宽于目标。
+- 固定的预算上限可能使目标无法实现。
+
+<img src="assets/concept.zh-CN.svg" alt="示例 A · 预期比例 0.5、目标半宽 0.05 时，95% 置信水平需要 381 次试验。" width="960">
+
+## 快速开始
+
+1. [下载并解压 ZIP](https://github.com/llwwx/WilsonBudgetStudio/archive/refs/heads/main.zip)，在解压目录内双击 [index.html](index.html)。页面可独立离线运行，无需安装 Node.js、注册账号或启动服务器。
+2. **Example A** 在 95% 时需要 381 次试验，99% 时需要 657 次。切回 95%，把 `max_n` 设为 380 后再运行，报告会标记为不可行。**Example B** 在 95% 时需要 868 次。
+3. 用 **Open local JSON** 载入本地 JSON，也可直接修改输入框。点击 **Analyze**，再用 **Download report** 保存 `report.json`。
+
+[示例 A](examples/fixture.json) · [示例 B](examples/variant.json) · [浏览器截图](assets/demo.png)
+
+<img src="assets/demo.zh-CN.svg" alt="Node.js · fixture.json · 最小样本量 · 95% 置信水平" width="960">
+
+## 计算方法
+
+给定预期比例 `p`、试验次数 `n` 和正态临界值 `z`，Wilson 区间半宽为 `z × sqrt(p(1−p)/n + z²/(4n²)) / (1 + z²/n)`。
+
+在 1 到 `max_n` 的整数范围二分查找，取首个半宽不超过目标的样本量。若预算上限仍不足，报告给出上限处能达到的半宽。
+
+在仓库根目录使用 Node.js 22 或以上版本运行以下命令。
+
+```sh
+node -p "JSON.stringify(require('./core.cjs').analyze(require('./examples/fixture.json'), '95').summary)"
+```
+
+可把以下代码保存为仓库根目录的 `check.cjs`，运行 `node check.cjs` 接入 CI。断言针对示例 A，换数据时应相应调整。
+
+```js
+const { analyze } = require('./core.cjs');
+const data = require('./examples/fixture.json');
+const r = analyze(data, '95');
+console.log(r.summary);
+if (!r.summary.feasible || r.summary.required_n !== 381) process.exitCode = 1;
+```
+
+## 输入与输出
+
+| 字段 | 约束 |
+| --- | --- |
+| `proportion` | 0 到 1 之间的预期比例，含端点。 |
+| `half_width` | 目标半宽严格介于 0 和 0.5 之间，五个百分点写为 0.05。 |
+| `max_n` | 样本数预算上限，为 1 至 10⁷ 的整数。 |
+
+**Nominal confidence** · `90` · `95` · `99`. 网页初始值为 `'95'`，API 默认值为 `'95'`。
+
+示例 A 是完整的输入对象。调用 `analyze` 时把控件值作为第二个参数传入。
+
+```json
+{
+  "proportion": 0.5,
+  "half_width": 0.05,
+  "max_n": 1000000
+}
+```
+
+[预期报告](examples/fixture.report.json) 的版本为 `schema_version: 1`，包含 `summary`、`details` 和 `artifact`。当 `feasible` 为假时，`required_n` 为 `null`。`details.curve` 提供 15 个附近样本量作比较，其中可能包含超过预算上限的点。此工具只导出报告，`artifact` 为 `null`。
+
+## 适用边界
+
+计算假定伯努利试验相互独立，并采用预期比例，因此隐含成功数可能为小数。实际区间宽度可能不同，聚类样本需单独设计。
+
+示例使用合成数据。浏览器打开的文件上限为 3,000,000 字节。输入在当前标签页内处理，导出的报告可能包含输入值。请使用唯一的 JSON 键和有限数值。编辑器使用 JavaScript 的 `JSON.parse`，重复键只保留最后一个值。
+
+## 开发验证
+
+[CI](.github/workflows/ci.yml) 覆盖 Linux、Windows、macOS 及 Node.js 22、24，无需安装第三方包。
+
+```sh
+npm test
+npm run build
+git diff --exit-code -- index.html
+npm pack --dry-run
+```
+
+修改 [core.cjs](core.cjs) 或 [src](src/) 后，重新生成并一同提交 [index.html](index.html)。在干净的检出目录运行上述检查，可发现生成页与源码不同步的问题。反馈问题时请附最小合成示例。
+
+[测试](tests/) · [贡献指南](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
+
+## 许可
+
+[0BSD](LICENSE)

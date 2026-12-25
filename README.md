@@ -1,34 +1,102 @@
-# WilsonBudgetStudio
+<div align="center">
 
-> Plan sample counts for a desired Wilson interval half-width.
+<img src="assets/banner.svg" alt="WilsonBudgetStudio · Find the smallest sample count within a precision target." width="960">
 
-![Actual local browser screenshot](assets/demo.png)
+**Find the smallest sample count within a precision target.**
 
-[中文说明](README.zh-CN.md) · [Open index.html](index.html) · [Example A](examples/fixture.json) · [Example B](examples/variant.json)
+<img src="assets/badges.svg" alt="Node.js 22+ · 0BSD">
+
+**English** · [简体中文](README.zh-CN.md) · [Download ZIP](https://github.com/llwwx/WilsonBudgetStudio/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/WilsonBudgetStudio/actions/workflows/ci.yml) · [Issues](https://github.com/llwwx/WilsonBudgetStudio/issues)
+
+[Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
+
+</div>
+
+## Why it helps
+
+Suppose an audit budget must cover a proportion estimate to within five percentage points of half-width. The answer depends on the assumed proportion and confidence level.
+
+- Confusing full width and half-width changes the design.
+- Rounding down can leave the interval just too wide.
+- A hard cap can prevent any feasible sample size.
+
+<img src="assets/concept.svg" alt="Example A · At p = 0.5 and half-width 0.05, 95% requires 381 trials." width="960">
 
 ## Quick start
 
-Download this repository and open `index.html` with a modern browser. No server, build step, account, API key or GPU is needed. Open a local JSON file or paste/edit data, select the analysis control, then download the JSON report. If the operation produces a file (e.g. CSV, SVG or merged text), **Download artifact** saves it separately.
+1. [Download and extract the ZIP](https://github.com/llwwx/WilsonBudgetStudio/archive/refs/heads/main.zip). Open [index.html](index.html) **from the extracted folder**. The single page runs offline without Node.js, an account or a server.
+2. **Example A** needs 381 trials at 95% and 657 at 99%. Return to 95%, set `max_n` to 380 and run again. The report marks the design infeasible. **Example B** needs 868 at 95%.
+3. Use **Open local JSON** or edit the JSON directly, then click **Analyze**. **Download report** saves `report.json`.
 
-## Input contract
+[Example A](examples/fixture.json) · [Example B](examples/variant.json) · [Browser screenshot](assets/demo.png)
 
-anticipated proportion in [0,1], desired half_width in (0,0.5), max_n 1..1e7. Choose one of 90/95/99 percent nominal confidence.
+<img src="assets/demo.svg" alt="Node.js · fixture.json · Minimum n · 95% confidence" width="960">
 
-## Boundaries
+## How it works
 
-Wilson score half-width at planning proportion (may imply fractional success), not guaranteed realized interval precision; independent Bernoulli trials only. No clustered-data adjustment.
+For planning proportion `p`, trial count `n` and normal critical value `z`, the Wilson half-width is `z × sqrt(p(1−p)/n + z²/(4n²)) / (1 + z²/n)`.
 
-Data is synthetic in the examples. Everything runs locally, no network requests or persistent storage. JSON numbers use JavaScript number semantics.
+A binary search checks integer counts from 1 to `max_n`. The first count with half-width at most the target wins. If even the cap is too small, the report gives the half-width attainable at the cap.
+
+Run the following from the repository root using Node.js 22 or newer.
+
+```sh
+node -p "JSON.stringify(require('./core.cjs').analyze(require('./examples/fixture.json'), '95').summary)"
+```
+
+A small CI check for Example A can use the same analyzer. Save this as `check.cjs` in the repository root and run `node check.cjs`. The condition is specific to this example.
+
+```js
+const { analyze } = require('./core.cjs');
+const data = require('./examples/fixture.json');
+const r = analyze(data, '95');
+console.log(r.summary);
+if (!r.summary.feasible || r.summary.required_n !== 381) process.exitCode = 1;
+```
+
+## Input and output
+
+| Field | Contract |
+| --- | --- |
+| `proportion` | Planning proportion from 0 through 1. |
+| `half_width` | Target strictly between 0 and 0.5. Use 0.05 for five percentage points. |
+| `max_n` | Integer budget cap from 1 through 10⁷. |
+
+**Nominal confidence** · `90` · `95` · `99`. The browser starts at `'95'`. The API default is `'95'`.
+
+Example A is a complete input object. Pass the control value as the second argument to `analyze`.
+
+```json
+{
+  "proportion": 0.5,
+  "half_width": 0.05,
+  "max_n": 1000000
+}
+```
+
+The [expected report](examples/fixture.report.json) uses `schema_version: 1` and contains `summary`, `details` and `artifact`. `required_n` is `null` when `feasible` is false. `details.curve` samples 15 nearby counts for comparison and may include points above the budget cap. This tool exports the report only (`artifact: null`).
+
+## Limits
+
+The calculation assumes independent Bernoulli trials at the planning proportion, which may imply fractional successes. The realized width can differ. Clustered samples need a separate design.
+
+The examples are synthetic. Files opened in the browser are limited to 3,000,000 bytes. Data stays in the tab until you save a report. Reports may contain your input values. Use distinct JSON keys and finite numbers. The editor uses JavaScript `JSON.parse` and duplicate keys keep the last value.
 
 ## Development
 
-Node.js 22+; no dependencies.
+[CI](.github/workflows/ci.yml) covers Node.js 22 and 24 on Linux, Windows and macOS. No packages are required.
 
 ```sh
 npm test
 npm run build
+git diff --exit-code -- index.html
+npm pack --dry-run
 ```
 
-The shipped HTML inlines `core.cjs` and the UI source; regenerate it after changes. `core.cjs` exposes the domain analyzer and render function for Node consumers. Contributions with reproducible counterexamples are welcome.
+Edit [core.cjs](core.cjs) or [src](src/) and rebuild before committing [index.html](index.html). The diff check detects a stale generated page on a clean checkout. Include a minimal synthetic example in a bug report.
 
-License: 0BSD.
+[Tests](tests/) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+## License
+
+[0BSD](LICENSE)

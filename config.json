@@ -1,0 +1,20 @@
+{
+  "type": "select",
+  "label": "Nominal confidence",
+  "options": [
+    [
+      "90",
+      "90%"
+    ],
+    [
+      "95",
+      "95%"
+    ],
+    [
+      "99",
+      "99%"
+    ]
+  ],
+  "default": "95",
+  "alternate": "99"
+}

@@ -45,11 +45,15 @@ function table(headers, rows, heat = null) {
   );
 }
 
+const zScores = { 90: 1.6448536269514722, 95: 1.959963984540054, 99: 2.5758293035489004 };
+function halfWidth(n, p, z) {
+  return (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / (1 + (z * z) / n);
+}
 function analyze(d, level = "95") {
   const p = d.proportion,
     w = d.half_width,
     max = d.max_n,
-    z = { 90: 1.6448536269514722, 95: 1.959963984540054, 99: 2.5758293035489004 }[level];
+    z = zScores[level];
   need(
     (typeof level === "string" || typeof level === "number") &&
       finite(p) &&
@@ -62,8 +66,7 @@ function analyze(d, level = "95") {
       finite(z),
     "Invalid design",
   );
-  const half = (n) =>
-    (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / (1 + (z * z) / n);
+  const half = (n) => halfWidth(n, p, z);
   let lo = 1,
     hi = max;
   while (lo < hi) {
@@ -88,4 +91,41 @@ function render(r) {
   );
 }
 
-if (typeof module !== "undefined") module.exports = { analyze, render };
+function budgetComparison(d, level = "95") {
+  const active = analyze(d, level);
+  const rows = ["90", "95", "99"].map((confidence) => {
+    const plan = analyze(d, confidence).summary;
+    const conservative = analyze({ ...d, proportion: 0.5 }, confidence).summary;
+    return {
+      confidence,
+      selected: confidence === String(active.details.confidence),
+      planned: plan.required_n,
+      conservative: conservative.required_n,
+      extra: conservative.feasible ? conservative.required_n - plan.required_n : null,
+      remaining: plan.feasible ? d.max_n - plan.required_n : null,
+      width_at_cap: halfWidth(d.max_n, d.proportion, zScores[confidence]),
+    };
+  });
+  return { max_n: d.max_n, rows };
+}
+function renderComparison(x) {
+  return (
+    '<div class="insight">Sample cap <strong>' +
+    x.max_n +
+    '</strong><span class="accent">Fixed precision</span></div>' +
+    table(
+      ["Confidence", "Planned n", "At p = 0.5", "Extra", "Half-width at cap"],
+      x.rows.map((r) => [
+        r.confidence + "%" + (r.selected ? " · current" : ""),
+        r.planned ?? "Over cap",
+        r.conservative ?? "Over cap",
+        r.extra,
+        Number(r.width_at_cap.toPrecision(6)),
+      ]),
+    ) +
+    '<p class="helper">The 50% design requires the most observations for a given half-width.</p>'
+  );
+}
+
+if (typeof module !== "undefined")
+  module.exports = { analyze, render, budgetComparison, renderComparison };

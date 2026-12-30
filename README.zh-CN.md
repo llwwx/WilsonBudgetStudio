@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="WilsonBudgetStudio · 寻找满足目标精度的最小样本量。" width="960">
+<img src="assets/banner.zh-CN.svg" alt="WilsonBudgetStudio · 寻找满足目标精度的最小样本量。" width="730">
 
 **寻找满足目标精度的最小样本量。**
 
@@ -11,6 +11,12 @@
 [使用场景](#使用场景) · [快速开始](#快速开始) · [计算方法](#计算方法) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
 
 </div>
+
+**1 分钟上手** · [下载并解压](https://github.com/llwwx/WilsonBudgetStudio/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example A**。全程在浏览器本地运行。
+
+为比例调查设定 5 个百分点的半宽。示例 A 取预期比例 0.5，95% 置信水平需 **381 个样本**。保持精度不变，90% 时需 268 个，99% 时需 657 个。
+
+这是独立伯努利观测的事前样本量估算，不适用于直接处理聚类样本。 [查看输入](examples/fixture.json) · [核对结果](examples/confidence-plans.json)
 
 ## 使用场景
 
@@ -31,6 +37,18 @@
 [示例 A](examples/fixture.json) · [示例 B](examples/variant.json) · [浏览器截图](assets/demo.png)
 
 <img src="assets/demo.zh-CN.svg" alt="Node.js · fixture.json · 最小样本量 · 95% 置信水平" width="960">
+
+### 样本量对置信水平有多敏感
+
+在 **Example A** 下点击 **Save confidence-plans.json**，即可单独下载[示例明细](examples/confidence-plans.json)。**Download report** 仍导出原版 v1 报告。
+
+对 90%、95% 和 99% 分别执行同一有界整数搜索。每行比较设计比例与保守假设 p = 0.5 的所需样本量，并列出 `max_n` 时的半宽。超过上限的样本量及相关差值记为 `null`。切到示例 B 可查看保守假设需要额外准备多少样本。
+
+用 Node.js 22 或更高版本在仓库根目录调用 `budgetComparison`，核对示例 A 的 `rows[1].planned`，预期输出 `381`。
+
+```sh
+node -p "require('./core.cjs').budgetComparison(require('./examples/fixture.json'), '95').rows[1].planned"
+```
 
 ## 计算方法
 

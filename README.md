@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="WilsonBudgetStudio · Find the smallest sample count within a precision target." width="960">
+<img src="assets/banner.svg" alt="WilsonBudgetStudio · Find the smallest sample count within a precision target." width="730">
 
 **Find the smallest sample count within a precision target.**
 
@@ -11,6 +11,12 @@
 [Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
 
 </div>
+
+**One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/WilsonBudgetStudio/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example A**. The page runs locally in your browser.
+
+Plan a proportion survey with a 5-point half-width. At an expected proportion of 0.5, Example A needs **381 observations** for 95% confidence. The same precision needs 268 at 90% and 657 at 99%.
+
+These are design calculations for independent Bernoulli observations, before any data collection. [See the input](examples/fixture.json) · [Check the result](examples/confidence-plans.json)
 
 ## Why it helps
 
@@ -31,6 +37,18 @@ Suppose an audit budget must cover a proportion estimate to within five percenta
 [Example A](examples/fixture.json) · [Example B](examples/variant.json) · [Browser screenshot](assets/demo.png)
 
 <img src="assets/demo.svg" alt="Node.js · fixture.json · Minimum n · 95% confidence" width="960">
+
+### How sensitive is the sample budget?
+
+On **Example A**, click **Save confidence-plans.json** for the [separate diagnostic file](examples/confidence-plans.json). **Download report** still exports the original v1 report.
+
+The comparison repeats the same bounded integer search at 90%, 95% and 99%. Each row shows the design proportion, a conservative count at p = 0.5 and the attainable half-width at `max_n`. An infeasible count and any dependent difference become `null`. Visit Example B to see how many extra samples the conservative assumption requires.
+
+From the project root with Node.js 22 or newer, check `rows[1].planned` for Example A using `budgetComparison`. Expected output is `381`.
+
+```sh
+node -p "require('./core.cjs').budgetComparison(require('./examples/fixture.json'), '95').rows[1].planned"
+```
 
 ## How it works
 

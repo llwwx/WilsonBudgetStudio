@@ -1,0 +1,32 @@
+{
+  "max_n": 1000000,
+  "rows": [
+    {
+      "confidence": "90",
+      "selected": false,
+      "planned": 268,
+      "conservative": 268,
+      "extra": 0,
+      "remaining": 999732,
+      "width_at_cap": 0.0008224257009222527
+    },
+    {
+      "confidence": "95",
+      "selected": true,
+      "planned": 381,
+      "conservative": 381,
+      "extra": 0,
+      "remaining": 999619,
+      "width_at_cap": 0.000979980109995216
+    },
+    {
+      "confidence": "99",
+      "selected": false,
+      "planned": 657,
+      "conservative": 657,
+      "extra": 0,
+      "remaining": 999343,
+      "width_at_cap": 0.0012879103792054385
+    }
+  ]
+}

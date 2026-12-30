@@ -1,22 +1,26 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="WilsonBudgetStudio · 寻找满足目标精度的最小样本量。" width="730">
-
-**寻找满足目标精度的最小样本量。**
-
-<img src="assets/badges.zh-CN.svg" alt="Node.js 22+ · 0BSD">
+<img src="assets/banner.zh-CN.svg" width="100%" alt="WilsonBudgetStudio · 需要多少次观测？">
 
 [English](README.md) · **简体中文** · [下载 ZIP](https://github.com/llwwx/WilsonBudgetStudio/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/WilsonBudgetStudio/actions/workflows/ci.yml) · [反馈问题](https://github.com/llwwx/WilsonBudgetStudio/issues)
+
+**用 Wilson 区间规划样本量，对照不同置信水平和精度目标，检查样本预算是否够用。**
+
+</div>
+
+> **1 分钟上手** · [下载并解压](https://github.com/llwwx/WilsonBudgetStudio/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example A · Even split**。全程离线。
+>
+> 为比例调查设定 5 个百分点的半宽。示例 A 取预期比例 0.5，95% 置信水平需 **381 个样本**。保持精度不变，90% 时需 268 个，99% 时需 657 个。
+
+这是独立伯努利观测的事前样本量估算，不适用于直接处理聚类样本。 [查看输入](examples/fixture.json) · [核对结果](examples/confidence-plans.json)
+
+<a href="assets/demo.png"><img src="assets/demo.png" alt="比例为 0.5、半宽为 0.05 时，95% 的方案需要 381 次观测。" width="100%"></a>
+
+<div align="center">
 
 [使用场景](#使用场景) · [快速开始](#快速开始) · [计算方法](#计算方法) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
 
 </div>
-
-**1 分钟上手** · [下载并解压](https://github.com/llwwx/WilsonBudgetStudio/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example A**。全程在浏览器本地运行。
-
-为比例调查设定 5 个百分点的半宽。示例 A 取预期比例 0.5，95% 置信水平需 **381 个样本**。保持精度不变，90% 时需 268 个，99% 时需 657 个。
-
-这是独立伯努利观测的事前样本量估算，不适用于直接处理聚类样本。 [查看输入](examples/fixture.json) · [核对结果](examples/confidence-plans.json)
 
 ## 使用场景
 
@@ -32,7 +36,9 @@
 
 1. [下载并解压 ZIP](https://github.com/llwwx/WilsonBudgetStudio/archive/refs/heads/main.zip)，在解压目录内双击 [index.html](index.html)。页面可独立离线运行，无需安装 Node.js、注册账号或启动服务器。
 2. **Example A** 在 95% 时需要 381 次试验，99% 时需要 657 次。切回 95%，把 `max_n` 设为 380 后再运行，报告会标记为不可行。**Example B** 在 95% 时需要 868 次。
-3. 用 **Open local JSON** 载入本地 JSON，也可直接修改输入框。点击 **Analyze**，再用 **Download report** 保存 `report.json`。
+3. 用 **Open JSON** 载入本地 JSON，也可展开 **Source JSON** 修改原始输入。点击 **Analyze**，再用 **Download report** 保存 `report.json`。
+
+**读图提示** · 修改 **Half-width** 或 **Sample cap** 后点击 **Analyze**。在相同假设下横向对比 90%、95% 与 99% 所需的样本量。
 
 [示例 A](examples/fixture.json) · [示例 B](examples/variant.json) · [浏览器截图](assets/demo.png)
 
@@ -101,6 +107,8 @@ if (!r.summary.feasible || r.summary.required_n !== 381) process.exitCode = 1;
 示例使用合成数据。浏览器打开的文件上限为 3,000,000 字节。输入在当前标签页内处理，导出的报告可能包含输入值。请使用唯一的 JSON 键和有限数值。编辑器使用 JavaScript 的 `JSON.parse`，重复键只保留最后一个值。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Node.js 22+ · 0BSD">
 
 [CI](.github/workflows/ci.yml) 覆盖 Linux、Windows、macOS 及 Node.js 22、24，无需安装第三方包。
 

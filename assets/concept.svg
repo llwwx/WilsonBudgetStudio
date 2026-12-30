@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" aria-labelledby="title" lang="en">
 <title id="title">What changes when confidence rises? Example A · At p = 0.5 and half-width 0.05, 95% requires 381 trials.</title>
-<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0a1423"/><stop offset="1" stop-color="#14263a"/></linearGradient></defs>
-<rect x="0" y="0" width="960" height="344" rx="18" fill="url(#bg)" stroke="none" opacity="1"/>
-<text x="34" y="45" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26.00" font-weight="650" letter-spacing="0" fill="#f6f9ff">What changes when confidence rises?</text>
-<path d="M35 62L925 62" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<path d="M35 285L925 285" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<rect x="35" y="307" width="4" height="16" rx="2" fill="#c8acff" stroke="none" opacity="1"/>
-<text x="52" y="321" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">Example A · At p = 0.5 and half-width 0.05, 95% requires 381 trials.</text>
-<text x="45" y="109" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="20.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">90%</text>
-<rect x="130" y="89" width="655" height="25" rx="5" fill="#192f48" stroke="none" opacity="1"/>
+<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#38142A"/><stop offset="1" stop-color="#4B2534"/></linearGradient></defs>
+<rect x="0" y="0" width="960" height="344" rx="11" fill="url(#bg)" stroke="none" opacity="1"/>
+<text xml:space="preserve" style="white-space:pre" x="34" y="45" text-anchor="start" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26.00" font-weight="650" letter-spacing="0" fill="#FFF7ED">What changes when confidence rises?</text>
+<path d="M35 62L925 62" stroke="#704C5E" stroke-width="1" stroke-dasharray="none"/>
+<path d="M35 285L925 285" stroke="#704C5E" stroke-width="1" stroke-dasharray="none"/>
+<rect x="35" y="307" width="4" height="16" rx="2" fill="#F8BE90" stroke="none" opacity="1"/>
+<text xml:space="preserve" style="white-space:pre" x="52" y="321" text-anchor="start" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="400" letter-spacing="0" fill="#E7C3CD">Example A · At p = 0.5 and half-width 0.05, 95% requires 381 trials.</text>
+<text xml:space="preserve" style="white-space:pre" x="45" y="109" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="20.00" font-weight="600" letter-spacing="0" fill="#FFF7ED">90%</text>
+<rect x="130" y="89" width="655" height="25" rx="5" fill="#552E39" stroke="none" opacity="1"/>
 <rect x="130" y="89" width="267.184" height="25" rx="5" fill="#8ebaff" stroke="none" opacity="1"/>
-<text x="813" y="110" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="21.00" font-weight="650" letter-spacing="0" fill="#f6f9ff">268</text>
-<text x="45" y="171" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="20.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">95%</text>
-<rect x="130" y="151" width="655" height="25" rx="5" fill="#192f48" stroke="none" opacity="1"/>
-<rect x="130" y="151" width="379.84" height="25" rx="5" fill="#c8acff" stroke="none" opacity="1"/>
-<text x="813" y="172" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="21.00" font-weight="650" letter-spacing="0" fill="#c8acff">381</text>
-<text x="45" y="233" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="20.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">99%</text>
-<rect x="130" y="213" width="655" height="25" rx="5" fill="#192f48" stroke="none" opacity="1"/>
+<text xml:space="preserve" style="white-space:pre" x="813" y="110" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="21.00" font-weight="650" letter-spacing="0" fill="#FFF7ED">268</text>
+<text xml:space="preserve" style="white-space:pre" x="45" y="171" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="20.00" font-weight="600" letter-spacing="0" fill="#FFF7ED">95%</text>
+<rect x="130" y="151" width="655" height="25" rx="5" fill="#552E39" stroke="none" opacity="1"/>
+<rect x="130" y="151" width="379.84" height="25" rx="5" fill="#F8BE90" stroke="none" opacity="1"/>
+<text xml:space="preserve" style="white-space:pre" x="813" y="172" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="21.00" font-weight="650" letter-spacing="0" fill="#F8BE90">381</text>
+<text xml:space="preserve" style="white-space:pre" x="45" y="233" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="20.00" font-weight="600" letter-spacing="0" fill="#FFF7ED">99%</text>
+<rect x="130" y="213" width="655" height="25" rx="5" fill="#552E39" stroke="none" opacity="1"/>
 <rect x="130" y="213" width="655" height="25" rx="5" fill="#8ebaff" stroke="none" opacity="1"/>
-<text x="813" y="234" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="21.00" font-weight="650" letter-spacing="0" fill="#f6f9ff">657</text>
-<text x="130" y="266" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="400" letter-spacing="0" fill="#9db3ce">Minimum sample count</text>
+<text xml:space="preserve" style="white-space:pre" x="813" y="234" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="21.00" font-weight="650" letter-spacing="0" fill="#FFF7ED">657</text>
+<text xml:space="preserve" style="white-space:pre" x="130" y="266" text-anchor="start" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="400" letter-spacing="0" fill="#CEAAB6">Minimum sample count</text>
 </svg>

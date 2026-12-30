@@ -1,22 +1,26 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="WilsonBudgetStudio · Find the smallest sample count within a precision target." width="730">
-
-**Find the smallest sample count within a precision target.**
-
-<img src="assets/badges.svg" alt="Node.js 22+ · 0BSD">
+<img src="assets/banner.svg" width="100%" alt="WilsonBudgetStudio · How many observations are enough?">
 
 **English** · [简体中文](README.zh-CN.md) · [Download ZIP](https://github.com/llwwx/WilsonBudgetStudio/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/WilsonBudgetStudio/actions/workflows/ci.yml) · [Issues](https://github.com/llwwx/WilsonBudgetStudio/issues)
+
+**Plan sample size with a Wilson interval. Compare precision targets and confidence levels against a fixed observation budget.**
+
+</div>
+
+> **One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/WilsonBudgetStudio/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example A · Even split**. Everything runs offline.
+>
+> Plan a proportion survey with a 5-point half-width. At an expected proportion of 0.5, Example A needs **381 observations** for 95% confidence. The same precision needs 268 at 90% and 657 at 99%.
+
+These are design calculations for independent Bernoulli observations, before any data collection. [See the input](examples/fixture.json) · [Check the result](examples/confidence-plans.json)
+
+<a href="assets/demo.png"><img src="assets/demo.png" alt="For a proportion of 0.5 and a half-width of 0.05, the 95% plan needs 381 observations." width="100%"></a>
+
+<div align="center">
 
 [Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
 
 </div>
-
-**One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/WilsonBudgetStudio/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example A**. The page runs locally in your browser.
-
-Plan a proportion survey with a 5-point half-width. At an expected proportion of 0.5, Example A needs **381 observations** for 95% confidence. The same precision needs 268 at 90% and 657 at 99%.
-
-These are design calculations for independent Bernoulli observations, before any data collection. [See the input](examples/fixture.json) · [Check the result](examples/confidence-plans.json)
 
 ## Why it helps
 
@@ -32,7 +36,9 @@ Suppose an audit budget must cover a proportion estimate to within five percenta
 
 1. [Download and extract the ZIP](https://github.com/llwwx/WilsonBudgetStudio/archive/refs/heads/main.zip). Open [index.html](index.html) **from the extracted folder**. The single page runs offline without Node.js, an account or a server.
 2. **Example A** needs 381 trials at 95% and 657 at 99%. Return to 95%, set `max_n` to 380 and run again. The report marks the design infeasible. **Example B** needs 868 at 95%.
-3. Use **Open local JSON** or edit the JSON directly, then click **Analyze**. **Download report** saves `report.json`.
+3. Use **Open JSON** or expand **Source JSON** to edit the raw input, then click **Analyze**. **Download report** saves `report.json`.
+
+**Reading the view** · Edit **Half-width** or **Sample cap**, then select **Analyze**. Compare the required counts at 90%, 95% and 99% under the same assumptions.
 
 [Example A](examples/fixture.json) · [Example B](examples/variant.json) · [Browser screenshot](assets/demo.png)
 
@@ -101,6 +107,8 @@ The calculation assumes independent Bernoulli trials at the planning proportion,
 The examples are synthetic. Files opened in the browser are limited to 3,000,000 bytes. Data stays in the tab until you save a report. Reports may contain your input values. Use distinct JSON keys and finite numbers. The editor uses JavaScript `JSON.parse` and duplicate keys keep the last value.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Node.js 22+ · 0BSD">
 
 [CI](.github/workflows/ci.yml) covers Node.js 22 and 24 on Linux, Windows and macOS. No packages are required.
 
